@@ -1,7 +1,5 @@
 # CSS
----
-
-# 📌 Quick Links
+# Quick Links
 
 1. [PyScript – Print List](#1-pyscript--print-list-using-for-loop)
 2. [JSON Object Display](#2-json-object-display)
