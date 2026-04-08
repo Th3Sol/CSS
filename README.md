@@ -1,4 +1,5 @@
 # CSS
+
 # Quick Links
 
 1. [PyScript – Print List](#1-pyscript--print-list-using-for-loop)
@@ -41,6 +42,28 @@ for i in items:
 </html>
 ```
 
+### Question
+
+**How is Python script embedded in HTML?**
+
+### Answer
+
+Python script is embedded in HTML using the **PyScript framework**.
+
+* PyScript allows running Python directly in the browser.
+* Uses `<py-script>` tag to write Python code.
+* External Python files can be included using `<py-config>` or `<py-script src="">`.
+* Python runtime runs using **WebAssembly** in the browser.
+* Requires internet connection to load PyScript libraries.
+
+Example:
+
+```html
+<py-script>
+print("Hello")
+</py-script>
+```
+
 ---
 
 # 2. JSON Object Display
@@ -65,6 +88,30 @@ person.name + " " + person.age + " " + person.city;
 
 </body>
 </html>
+```
+
+### Question
+
+**How do you convert JSON into JavaScript object?**
+
+### Answer
+
+JSON (JavaScript Object Notation) is converted into a JavaScript object using **JSON.parse()**.
+
+* Takes JSON string as input.
+* Converts it into JavaScript object.
+* Properties can be accessed using **dot notation**.
+
+Example:
+
+```javascript
+let obj = JSON.parse('{"name":"John"}');
+```
+
+To convert **object → JSON**, use:
+
+```javascript
+JSON.stringify()
 ```
 
 ---
@@ -92,6 +139,25 @@ person.firstName + " " + person.lastName;
 </html>
 ```
 
+### Question
+
+**What is interpolation in data binding?**
+
+### Answer
+
+Interpolation is a technique used in **AngularJS** to display dynamic data in HTML.
+
+* Uses **double curly braces `{{ }}`**
+* Binds expressions from model to view
+* Automatically updates UI when data changes
+* Used to display variables or expressions
+
+Example:
+
+```html
+<h1>{{name}}</h1>
+```
+
 ---
 
 # 4. Input Name and Display
@@ -115,6 +181,34 @@ function show() {
 
 </body>
 </html>
+```
+
+### Question
+
+**Differentiate one-way and two-way data binding**
+
+### Answer
+
+| One-way Binding             | Two-way Binding               |
+| --------------------------- | ----------------------------- |
+| Data flows in one direction | Data flows in both directions |
+| Model → View                | Model ↔ View                  |
+| Model changes update UI     | UI changes update model       |
+| Faster and simpler          | More powerful                 |
+| Used mostly in React        | Used in AngularJS             |
+
+Example:
+
+One-way
+
+```
+{{name}}
+```
+
+Two-way
+
+```
+ng-model="name"
 ```
 
 ---
@@ -147,6 +241,24 @@ function show() {
 </html>
 ```
 
+### Question
+
+**Can we apply multiple filters? How?**
+
+### Answer
+
+Yes, multiple filters can be applied in **AngularJS**.
+
+* Filters use the **pipe `|` symbol**.
+* Multiple filters can be chained together.
+* Each filter processes the output of the previous filter.
+
+Example:
+
+```
+{{ name | uppercase | limitTo:5 }}
+```
+
 ---
 
 # 6. Currency Format
@@ -177,6 +289,26 @@ function show() {
 </html>
 ```
 
+### Question
+
+**How to apply filter to directive?**
+
+### Answer
+
+Filters are applied in **AngularJS directives** using `|`.
+
+Example:
+
+```
+<p>{{ amount | currency }}</p>
+```
+
+Inside directive:
+
+```
+<li ng-repeat="x in names | uppercase">{{x}}</li>
+```
+
 ---
 
 # 7. Keypress Counter
@@ -202,6 +334,24 @@ function countKey() {
 </html>
 ```
 
+### Question
+
+**Does AngularJS override original events?**
+
+### Answer
+
+No, AngularJS **does not override original HTML events**.
+
+* It extends functionality using directives like **ng-click**.
+* Original DOM events still exist.
+* AngularJS integrates events with its **data binding system**.
+
+Example:
+
+```
+<button ng-click="fun()">Click</button>
+```
+
 ---
 
 # 8. AngularJS Country List
@@ -224,6 +374,22 @@ function countKey() {
 </body>
 </html>
 ```
+
+### Question
+
+**What are contextual variables in AngularJS?**
+
+### Answer
+
+AngularJS provides special variables in **ng-repeat loops**.
+
+* `$index` → position of element
+* `$first` → true if first element
+* `$last` → true if last element
+* `$even` → true if even index
+* `$odd` → true if odd index
+
+Used to control UI behavior dynamically.
 
 ---
 
@@ -262,6 +428,25 @@ app.controller("childCtrl", function($scope) {
 </html>
 ```
 
+### Question
+
+**What is the role of `$scope` in controller?**
+
+### Answer
+
+`$scope` connects the **controller and view**.
+
+* Acts as a bridge between HTML and JavaScript.
+* Stores data and functions.
+* Enables data binding.
+* Changes in `$scope` automatically update the UI.
+
+Example:
+
+```
+$scope.name = "John";
+```
+
 ---
 
 # 10. External Controller (Single File Safe)
@@ -289,6 +474,19 @@ app.controller("myCtrl", function($scope) {
 </html>
 ```
 
+### Question
+
+**Differentiate Internal vs External Controller**
+
+### Answer
+
+| Internal Controller     | External Controller         |
+| ----------------------- | --------------------------- |
+| Defined inside HTML     | Defined in separate JS file |
+| Suitable for small apps | Better for large apps       |
+| Less reusable           | More reusable               |
+| Less organized          | Well structured             |
+
 ---
 
 # 11. React CSS Approaches
@@ -310,6 +508,19 @@ function App() {
 
 export default App;
 ```
+
+### Question
+
+**Difference between CSS Stylesheet and CSS Modules**
+
+### Answer
+
+| CSS Stylesheet           | CSS Modules           |
+| ------------------------ | --------------------- |
+| Global scope             | Local scope           |
+| Class names may conflict | Unique class names    |
+| Traditional method       | Used in modern React  |
+| Applies globally         | Applies per component |
 
 ---
 
@@ -335,4 +546,30 @@ function App() {
 export default App;
 ```
 
+### Question
+
+**What is the purpose of `useState()` in React?**
+
+### Answer
+
+`useState()` is a **React Hook** used to manage state in functional components.
+
+* Allows state management without class components.
+* Returns two values:
+
+  * current state value
+  * function to update state
+* When state changes, the component **re-renders**.
+
+Example:
+
+```
+const [name, setName] = useState("");
+```
+
+* `name` → state value
+* `setName()` → updates state
+
 ---
+
+If you want, I can also **optimize this README so GitHub auto-generates the Quick Links correctly** (Markdown anchor fixes).
