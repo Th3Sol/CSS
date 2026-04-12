@@ -15,6 +15,13 @@
 11. [React CSS Approaches](#11-react-css-approaches)
 12. [React useState Hook](#12-react-usestate-hook)
 
+# Caesar Cipher
+
+## Quick Links
+- [a. Working of Caesar Cipher with Example](#a-working-of-caesar-cipher-with-example)
+- [b. Compare Caesar Cipher with Columnar Transposition Cipher](#b-compare-caesar-cipher-with-columnar-transposition-cipher)
+- [c. C Program](#c-c-program-to-implement-caesar-cipher-technique-to-perform-encryption-and-decryption-of-text)
+
 ---
 
 # 1. PyScript – Print List using for loop
@@ -572,4 +579,145 @@ const [name, setName] = useState("");
 
 ---
 
-If you want, I can also **optimize this README so GitHub auto-generates the Quick Links correctly** (Markdown anchor fixes).
+---
+
+## a. Working of Caesar Cipher with Example
+
+Definition:
+Caesar Cipher is a substitution cipher where each letter in the plaintext is shifted by a fixed number of positions in the alphabet.
+
+Formula:
+
+Encryption:
+C = (P + K) mod 26
+
+Decryption:
+P = (C - K) mod 26
+
+Where:
+P = Plaintext letter position  
+C = Ciphertext letter position  
+K = Key (shift value)
+
+Example:
+
+Plaintext = HELLO  
+Key = 3  
+
+Shift each letter by 3:
+H → K  
+E → H  
+L → O  
+L → O  
+O → R  
+
+Ciphertext = KHOOR  
+
+Decryption: Shift back by 3
+K → H  
+H → E  
+O → L  
+O → L  
+R → O  
+
+Original Text = HELLO
+
+---
+
+## b. Compare Caesar Cipher with Columnar Transposition Cipher
+
+Basis | Caesar Cipher | Columnar Transposition Cipher
+------|--------------|-------------------------------
+Type | Substitution Cipher | Transposition Cipher
+Working | Replaces letters by shifted letters | Rearranges positions of letters
+Key | Number shift | Keyword / Column order
+Security | Very weak | Stronger than Caesar
+Frequency Analysis | Easy to break | Harder to break
+Speed | Fast and simple | Slower than Caesar
+Implementation | Easy | Moderate
+Weakness | Only 25 possible keys | Can still be broken with analysis
+
+---
+
+Strength and Weakness
+
+Caesar Cipher
+
+Strength:
+Very simple to use  
+Fast encryption/decryption  
+Good for learning basics  
+
+Weakness:
+Easy brute-force attack  
+Weak security  
+Predictable pattern  
+
+Columnar Transposition Cipher
+
+Strength:
+Better security than Caesar  
+Hides letter positions  
+Harder to guess  
+
+Weakness:
+More complex process  
+Slower than Caesar  
+Can be broken with enough ciphertext  
+
+---
+
+## c. C Program to implement Caesar cipher technique to perform encryption and decryption of text
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#include <conio.h>
+
+int main() {
+    char text[100], result[100], decrypted[100];
+    int key, i;
+
+    printf("Enter text: ");
+    fgets(text, sizeof(text), stdin);
+
+    text[strcspn(text, "\n")] = '\0';
+
+    printf("Enter key: ");
+    scanf("%d", &key);
+
+    // Encryption
+    for(i = 0; text[i] != '\0'; i++) {
+        char ch = text[i];
+
+        if(isupper(ch))
+            result[i] = ((ch - 'A' + key) % 26) + 'A';
+        else if(islower(ch))
+            result[i] = ((ch - 'a' + key) % 26) + 'a';
+        else
+            result[i] = ch;
+    }
+    result[i] = '\0';
+
+    printf("\nEncrypted Text: %s", result);
+
+    // Decryption
+    for(i = 0; result[i] != '\0'; i++) {
+        char ch = result[i];
+
+        if(isupper(ch))
+            decrypted[i] = ((ch - 'A' - key + 26) % 26) + 'A';
+        else if(islower(ch))
+            decrypted[i] = ((ch - 'a' - key + 26) % 26) + 'a';
+        else
+            decrypted[i] = ch;
+    }
+    decrypted[i] = '\0';
+
+    printf("\nDecrypted Text: %s", decrypted);
+
+    getch();
+    return 0;
+}
+```
